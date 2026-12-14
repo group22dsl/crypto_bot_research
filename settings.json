@@ -1,0 +1,1 @@
+{"days":7,"cash":1000,"fee":0.001,"slip":0.0005,"stop":0.08,"drawdown":0.2,"assets":["BTC","ETH","SOL"],"model":"qwen3.5:4b"}

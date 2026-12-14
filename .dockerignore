@@ -1,0 +1,6 @@
+*
+!*.py
+!settings.json
+!requirements.txt
+!lab
+!install.sh

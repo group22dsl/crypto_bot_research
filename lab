@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2
+export LAB_STATE="${LAB_STATE:-state/live}"
+export PATH="$PWD/.venv/bin:$PATH"
+if [ "$1" != restore ] && [ "$1" != install ]; then mkdir -p "$LAB_STATE"; fi
+case "$1" in
+ install) exec sh install.sh;;
+ start|resume) python -c 'from core import ROOT; (ROOT/"STOP").unlink(missing_ok=True)'; exec python run.py;;
+ stop) touch "$LAB_STATE/STOP";;
+ dashboard) exec streamlit run dashboard.py --server.address=127.0.0.1 --server.headless=true;;
+ report) exec python reports.py;;
+ backup|restore) exec python transfer.py "$1" "$2";;
+ test) exec python -m pytest -q;;
+ smoke) LAB_STATE="$(mktemp -d)" ; export LAB_STATE; echo "$LAB_STATE"; exec python run.py --once;;
+ *) echo "install start stop resume dashboard report backup restore test smoke";exit 2;;
+esac
